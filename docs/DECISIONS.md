@@ -1,12 +1,12 @@
 # Architecture & Product Decisions
 
-## Decision: Cloudinary for Profile Photos Instead of Firebase Storage
+## Decision: Cloudinary as the App's Upload Service
 
 **Date**: Evident from codebase
-**Context**: The app needs profile photo storage for cadets, alumni, and ANOs. Firebase Storage rules exist but Cloudinary is the primary photo host.
+**Context**: The app needs profile photo storage for cadets, alumni, and ANOs. Repository inspection found no Firebase Storage operations on the available branches, and `firebase.json` does not configure Storage rules.
 **Decision**: Use Cloudinary with unsigned upload presets for all profile photos.
 **Reason**: Cloudinary provides image transformation, CDN delivery, and organized folder structures without requiring a backend server. Unsigned presets allow direct client-to-Cloudinary uploads.
-**Consequences**: Two storage systems to manage. Cloudinary cleanup requires API credentials in GitHub Secrets. Upload preset name and cloud name are public.
+**Consequences**: Cloudinary is the only file-upload service used by current app flows. Cleanup requires API credentials in GitHub Secrets. Upload preset name and cloud name are public. Firebase Storage initialization, unused rules, and its environment variable are removed from the repository; this does not change remote Firebase bucket state.
 
 ---
 

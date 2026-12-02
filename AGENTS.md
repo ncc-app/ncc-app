@@ -6,14 +6,15 @@ This is the project-wide operating guide for AI coding agents and human develope
 
 ## Before Making Changes
 
-1. Inspect the repository and existing implementation.
-2. Read `docs/` documentation relevant to your task.
-3. Read `docs/DATA_MODEL.md` before touching Firestore collections or security rules.
-4. Read `docs/DOMAIN_RULES.md` before changing business logic (attendance, rollover, registration, ranks).
-5. Read `docs/SECURITY.md` before changing authentication, authorization, or Firestore/Storage rules.
-6. Read `docs/ENVIRONMENTS.md` before changing environment configuration or Firebase settings.
-7. Determine whether the requested feature already partially exists.
-8. Preserve working behavior unless explicitly asked to change it.
+Follow [`docs/AGENT_WORKFLOW.md`](docs/AGENT_WORKFLOW.md) for the required task lifecycle. Always read this file and applicable `.agents/rules/` files before making changes; check and follow the matching task skill. Then inspect the current repository implementation and relevant documentation.
+
+1. Read `docs/` documentation relevant to your task.
+2. Read `docs/DATA_MODEL.md` before touching Firestore collections or security rules.
+3. Read `docs/DOMAIN_RULES.md` before changing business logic (attendance, rollover, registration, ranks).
+4. Read `docs/SECURITY.md` before changing authentication, authorization, or Firestore rules.
+5. Read `docs/ENVIRONMENTS.md` before changing environment configuration or Firebase settings.
+6. Determine whether the requested feature already partially exists.
+7. Preserve working behavior unless explicitly asked to change it.
 
 ## Architecture Rules
 
@@ -22,7 +23,7 @@ This is the project-wide operating guide for AI coding agents and human develope
 - **Backend**: Serverless Firebase only. No custom backend server.
 - **Database**: Cloud Firestore. Security rules live in `firestore.rules`.
 - **Auth**: Firebase Auth (email/password + Google sign-in). Auth logic lives in `src/features/auth/`.
-- **File uploads**: Cloudinary (unsigned upload presets) for profile photos. Firebase Storage rules exist for gallery/documents.
+- **File uploads**: Cloudinary (unsigned upload presets) for profile photos. Firebase Storage is not used by current application flows.
 - **Reports**: jsPDF + html2canvas for PDF generation. Report generators live in `src/pages/dashboard/reports/`.
 - **Automation**: Node.js scripts in `scripts/` using `firebase-admin`. Triggered via GitHub Actions.
 
@@ -58,7 +59,7 @@ src/
 - Treat the repository as the source of truth — not documentation or prior agent conversations.
 - Do not rewrite working code unnecessarily.
 - Do not add npm dependencies without explicit justification.
-- Do not weaken Firestore security rules or Storage rules.
+- Do not weaken Firestore security rules. Do not add Firebase Storage usage without approval; verify remote bucket state before any production removal.
 - Never commit secrets, credentials, or service account keys.
 - Never use production data for automated tests.
 - Use Firebase Emulator for local development. See `docs/ENVIRONMENTS.md`.
@@ -90,6 +91,7 @@ src/
 | ---------------------- | ------------------------------------------------- |
 | `README.md`            | Quick start, tech stack, project structure        |
 | `AGENTS.md`            | This file — operating rules for agents/developers |
+| `docs/AGENT_WORKFLOW.md` | Required task workflow and completion standard |
 | `docs/PRODUCT.md`      | Product requirements, NCC domain context          |
 | `docs/DATA_MODEL.md`   | Firestore collections, fields, relationships      |
 | `docs/DOMAIN_RULES.md` | NCC business/domain rules                         |

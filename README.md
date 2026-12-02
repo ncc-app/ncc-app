@@ -7,7 +7,7 @@ React + TypeScript + Vite application for NCC unit operations, including authent
 - React 18 + TypeScript
 - Vite 7.x
 - React Router v6
-- Firebase (Auth + Firestore + Storage)
+- Firebase (Auth + Firestore + Analytics)
 - React Bootstrap + Bootstrap Icons
 - Cloudinary (profile photo uploads)
 - EmailJS (email notifications)
@@ -33,7 +33,6 @@ copy .env.example .env
 VITE_FIREBASE_API_KEY=
 VITE_FIREBASE_AUTH_DOMAIN=
 VITE_FIREBASE_PROJECT_ID=
-VITE_FIREBASE_STORAGE_BUCKET=
 VITE_FIREBASE_MESSAGING_SENDER_ID=
 VITE_FIREBASE_APP_ID=
 VITE_FIREBASE_MEASUREMENT_ID=
@@ -111,7 +110,6 @@ ncc-app/
 ├── firebase.json                # Firebase configuration + emulators
 ├── firestore.rules              # Firestore security rules
 ├── firestore.indexes.json       # Firestore composite indexes
-├── storage.rules                # Firebase Storage security rules
 └── src/
     ├── app/                     # App composition (main.tsx, providers, routes)
     ├── pages/                   # Route-level screens (public, auth, dashboard)

@@ -1,6 +1,6 @@
 ---
 name: deployment
-description: Guide for deploying the NCC App to Firebase Hosting, including Firestore rules, indexes, and Storage rules deployment. Covers pre-deployment checks and rollback.
+description: Guide for deploying the NCC App to Firebase Hosting and Firestore rules/indexes. Covers pre-deployment checks and rollback.
 ---
 
 # Deployment — NCC Army Wing
@@ -49,12 +49,6 @@ npx firebase deploy --only firestore:rules
 
 ```bash
 npx firebase deploy --only firestore:indexes
-```
-
-### Storage Rules Only
-
-```bash
-npx firebase deploy --only storage
 ```
 
 ## Verify Deployment

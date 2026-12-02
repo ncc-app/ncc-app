@@ -91,7 +91,6 @@ Test the `firestore.rules` file using `@firebase/rules-unit-testing`:
 
 - Verify role-based access for each collection.
 - Verify immutable collections cannot be updated/deleted.
-- Verify file type/size validation in Storage rules.
 - Verify unauthenticated access patterns.
 
 ### Priority 2: Unit Tests for Business Logic

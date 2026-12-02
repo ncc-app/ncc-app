@@ -307,7 +307,3 @@ Profile photos are stored in Cloudinary (not Firebase Storage) under organized f
 - Cadets: `ncc_assets/profiles/cadets/{tenure}/{division}/`
 - Alumni: `ncc_assets/profiles/cadets/{tenure}/{division}/`
 - ANOs: `ncc_assets/profiles/ano/`
-
-### Firebase Storage
-
-Rules exist for gallery photos, cadet profiles, documents, events, and achievements, but primary photo storage uses Cloudinary.

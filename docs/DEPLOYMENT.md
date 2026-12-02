@@ -52,21 +52,13 @@ npx firebase deploy --only firestore:indexes
 
 Deploys `firestore.indexes.json`. Index creation is asynchronous — it may take a few minutes to complete.
 
-### 6. Deploy Storage Rules
-
-```bash
-npx firebase deploy --only storage
-```
-
-Deploys `storage.rules` to Firebase Storage.
-
-### 7. Deploy Everything
+### 6. Deploy Everything
 
 ```bash
 npx firebase deploy
 ```
 
-Deploys hosting, Firestore rules, indexes, and Storage rules in one command.
+Deploys the services currently configured in `firebase.json`: Hosting and Firestore rules/indexes.
 
 ## Firebase Hosting Configuration
 

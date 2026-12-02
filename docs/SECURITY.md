@@ -92,13 +92,9 @@ See `docs/ENVIRONMENTS.md` for full environment architecture.
 
 **Current risk**: Local development connects directly to production Firebase. There is no automatic isolation mechanism.
 
-## Firebase Storage Security
+## File Storage
 
-Storage rules in `storage.rules` enforce:
-
-- **File type validation**: Images must match `image/*`, max 10MB. Documents must match `application/pdf` or Office formats, max 15MB.
-- **Path-based access**: Gallery is public read. Cadet profiles require auth. Documents require auth.
-- **Default deny**: `match /{allPaths=**}` denies all unmatched paths.
+Current application uploads use Cloudinary. No Firebase Storage SDK operations were found in the available branches, and Storage rules are not configured in `firebase.json`. Removing the unused local Storage initialization/rules does not disable or delete a Firebase Storage bucket or alter rules already deployed through another means. Verify bucket contents, usage, and billing in the Firebase Console before changing remote Storage resources.
 
 ## Security Testing
 
@@ -109,7 +105,6 @@ Storage rules in `storage.rules` enforce:
 - Use `@firebase/rules-unit-testing` to test Firestore security rules.
 - Test all role-based access patterns.
 - Test immutable collection enforcement.
-- Test file type and size validation in Storage rules.
 
 ## Known Security Findings
 
